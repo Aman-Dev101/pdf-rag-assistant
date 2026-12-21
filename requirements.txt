@@ -1,5 +1,4 @@
 pymupdf
-pytest
 sentence-transformers
 chromadb
 rank-bm25
@@ -9,4 +8,3 @@ fastapi
 uvicorn
 python-multipart
 streamlit
-httpx
