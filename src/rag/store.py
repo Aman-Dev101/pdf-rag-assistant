@@ -61,4 +61,7 @@ class VectorStore:
             Chunk(chunk_id, meta["doc_name"], int(meta["page_number"]), text)
             for chunk_id, text, meta in zip(res["ids"], res["documents"], res["metadatas"])
         ]
-        return sorted(chunks, key=lambda c: c.chunk_id)  # deterministic order
+        return sorted(chunks, key=lambda c: c.chunk_id)     # deterministic order
+    def doc_names(self) -> list[str]:
+        res = self._collection.get(include=["metadatas"])
+        return sorted({meta["doc_name"] for meta in res["metadatas"]})    

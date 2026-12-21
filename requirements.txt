@@ -5,3 +5,8 @@ chromadb
 rank-bm25
 python-dotenv
 openai
+fastapi
+uvicorn
+python-multipart
+streamlit
+httpx
