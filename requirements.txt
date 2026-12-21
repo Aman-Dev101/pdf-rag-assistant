@@ -1,3 +1,7 @@
 pypdf
 pymupdf
 pytest
+pymupdf
+pytest
+sentence-transformers
+chromadb
