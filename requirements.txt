@@ -5,3 +5,4 @@ pymupdf
 pytest
 sentence-transformers
 chromadb
+rank-bm25

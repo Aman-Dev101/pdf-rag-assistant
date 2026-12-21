@@ -55,3 +55,10 @@ class VectorStore:
 
     def count(self) -> int:
         return self._collection.count()
+    def all_chunks(self) -> list[Chunk]:
+        res = self._collection.get(include=["documents", "metadatas"])
+        chunks = [
+            Chunk(chunk_id, meta["doc_name"], int(meta["page_number"]), text)
+            for chunk_id, text, meta in zip(res["ids"], res["documents"], res["metadatas"])
+        ]
+        return sorted(chunks, key=lambda c: c.chunk_id)  # deterministic order
