@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.env
+chroma_db/
+data/*.pdf
+!data/sample_pdfs/.gitkeep
