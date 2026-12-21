@@ -73,7 +73,7 @@ def main() -> None:
     p_search = sub.add_parser("search", help="Search the index")
     p_search.add_argument("query")
     p_search.add_argument("-k", type=int, default=5)
-    p_search.add_argument("--mode", choices=MODES, default="hybrid_rerank")
+    p_search.add_argument("--mode", choices=MODES, default="hybrid")
     p_search.add_argument("--chars", type=int, default=300, help="characters of each chunk to print")
     p_search.set_defaults(func=cmd_search)
 
@@ -85,7 +85,7 @@ def main() -> None:
     p_ask = sub.add_parser("ask", help="Ask a question and get a cited answer")
     p_ask.add_argument("question")
     p_ask.add_argument("-k", type=int, default=5)
-    p_ask.add_argument("--mode", choices=MODES, default="hybrid_rerank")
+    p_ask.add_argument("--mode", choices=MODES, default="hybrid")
     p_ask.set_defaults(func=cmd_ask)
 
     args = parser.parse_args()
