@@ -61,6 +61,11 @@ def render_answer(answer: Answer) -> None:
 
 st.title("PDF RAG Assistant")
 st.caption("Ask questions about PDFs. Every answer cites the pages it came from.")
+try:
+    get_llm()
+except RuntimeError as exc:
+    st.error(str(exc))
+    st.stop()
 
 mode = st.sidebar.radio("Documents", ["Sample ML papers", "Upload my own PDF"])
 
