@@ -1,0 +1,45 @@
+﻿id,question,doc,pages,type
+q01,How many identical layers are stacked in the Transformer encoder?,attention.pdf,3,fact
+q02,Transformer multi-head attention number of heads,attention.pdf,5,keyword
+q03,How does the Transformer avoid processing tokens strictly one after another during training?,attention.pdf,2,paraphrase
+q04,Why can self-attention connect distant positions more directly than convolutional sequence models?,attention.pdf,2;6,concept
+q05,What problem does the scaling factor in scaled dot-product attention help prevent?,attention.pdf,4,fact
+q06,"What are the main steps that turn queries, keys, and values into the attention output?",attention.pdf,4;5,multi_page
+q07,Which positional information method does the original Transformer add to input embeddings?,attention.pdf,6,fact
+q08,What BLEU score did the Transformer report for WMT 2014 English-to-French translation?,attention.pdf,8,fact
+q09,What does BERT stand for?,bert.pdf,1,fact
+q10,MLM and next sentence prediction (NSP),bert.pdf,2,keyword
+q11,How does BERT let a token use information from both sides of the sentence?,bert.pdf,2,paraphrase
+q12,Why is looking at both left and right context useful for token-level tasks such as question answering?,bert.pdf,1;2,concept
+q13,How large is the WordPiece vocabulary used for BERT's input representation?,bert.pdf,4,fact
+q14,What three embedding types are added together to form BERT's input representation?,bert.pdf,4;5,multi_page
+q15,What was the BERT-LARGE test F1 score on SQuAD v1.1 when using the ensemble with TriviaQA?,bert.pdf,7,fact
+q16,Which learning rates and epoch counts does the paper suggest trying during fine-tuning?,bert.pdf,14,fact
+q17,What is the main purpose of Dense Passage Retrieval in an open-domain question-answering system?,dpr.pdf,1;2,concept
+q18,DPR question encoder passage encoder dot product similarity,dpr.pdf,3,keyword
+q19,How does DPR compare a question with a candidate passage?,dpr.pdf,3,fact
+q20,Why does DPR need a similarity function that can be decomposed into separately encoded question and passage vectors?,dpr.pdf,3,concept
+q21,What source and snapshot date of Wikipedia did the authors use for their retrieval corpus?,dpr.pdf,4,fact
+q22,How does the paper explain the use of in-batch negatives during retriever training?,dpr.pdf,3;4,multi_page
+q23,"What does the sample-efficiency experiment show about training DPR with only 1,000 examples?",dpr.pdf,6,fact
+q24,In what way do BM25 and DPR tend to differ in the kinds of passages they retrieve?,dpr.pdf,7,paraphrase
+q25,What does LoRA stand for?,lora.pdf,1,fact
+q26,LoRA frozen pretrained weights trainable low-rank matrices,lora.pdf,1;2,keyword
+q27,Why does full fine-tuning become difficult to deploy when the base language model is very large?,lora.pdf,1;3,concept
+q28,How does LoRA represent the task-specific change to a pretrained weight matrix?,lora.pdf,2;3,paraphrase
+q29,"For GPT-3 175B, by approximately how many times can LoRA reduce the number of trainable parameters compared with Adam fine-tuning?",lora.pdf,1,fact
+q30,Which Transformer weight matrices does the paper focus on adapting with LoRA in its experiments?,lora.pdf,5,fact
+q31,What does the GPT-3 results table report for LoRA with 4.7M trainable parameters on WikiSQL and MNLI-m?,lora.pdf,8,fact
+q32,Which attention weight combination gives the best overall result in the paper's equal-parameter-budget comparison?,lora.pdf,10,fact
+q33,What two kinds of memory are combined in the RAG architecture?,rag.pdf,1;2,fact
+q34,RAG retriever generator MIPS latent documents,rag.pdf,2,keyword
+q35,How does RAG use retrieved passages when producing an answer?,rag.pdf,2;3,paraphrase
+q36,What is the difference between RAG-Sequence and RAG-Token in how they use retrieved documents?,rag.pdf,3,concept
+q37,Why do the authors keep the document encoder and document index fixed during training?,rag.pdf,4,fact
+q38,What did the human evaluation find when comparing RAG with BART for factuality and specificity in Jeopardy question generation?,rag.pdf,8,fact
+q39,How does the RAG paper demonstrate that its external knowledge store can be refreshed as facts change?,rag.pdf,2;8,multi_page
+q40,What GPU setup and precision strategy were used to train the RAG models and BART baselines?,rag.pdf,17,fact
+q41,Who won the 2018 FIFA World Cup?,,,unanswerable
+q42,What is the current population of Tokyo?,,,unanswerable
+q43,"Which company released the first iPhone, and in what year?",,,unanswerable
+q44,What is the boiling point of water on the summit of Mount Everest?,,,unanswerable
