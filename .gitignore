@@ -225,3 +225,4 @@ __marimo__/
 chroma_db/
 data/*.pdf
 !data/sample_pdfs/.gitkeep
+data/sample_pdfs/*.pdf
