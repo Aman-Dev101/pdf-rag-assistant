@@ -226,3 +226,5 @@ chroma_db/
 data/*.pdf
 !data/sample_pdfs/.gitkeep
 data/sample_pdfs/*.pdf
+chroma_experiments/
+chroma_uploads/
