@@ -50,3 +50,7 @@ def test_mismatched_lengths_raise(tmp_path):
 def test_invalid_collection_name_raises_clear_error(tmp_path):
     with pytest.raises(ValueError, match="collection must be"):
         VectorStore(path=tmp_path / "db4", collection="x")
+
+def test_all_chunks_returns_everything(store):
+    ids = {c.chunk_id for c in store.all_chunks()}
+    assert ids == {c.chunk_id for c in make_chunks()}

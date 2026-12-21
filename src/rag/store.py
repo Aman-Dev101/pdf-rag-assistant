@@ -1,11 +1,11 @@
 """Vector store: ChromaDB wrapper that keeps page metadata with every chunk."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 import chromadb
-import re
 
 from rag.chunking import Chunk
 
