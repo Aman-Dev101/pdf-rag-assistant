@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 
 from rag.embeddings import Embedder
 from rag.generate import Answer, OpenAICompatLLM
+from rag.samples import build_sample_index
 from rag.service import RagService
 
 load_dotenv()
@@ -16,6 +17,7 @@ logger = logging.getLogger(__name__)
 st.set_page_config(page_title="PDF RAG Assistant", page_icon=":books:", layout="wide")
 
 SAMPLE_COLLECTION = "default"
+MAX_QUESTIONS = 15
 EXAMPLES = [  # edit these to match your sample papers
     "How many parallel attention heads does the Transformer use?",
     "What is retrieval-augmented generation?",
@@ -33,9 +35,15 @@ def get_llm() -> OpenAICompatLLM:
     return OpenAICompatLLM()
 
 
-@st.cache_resource(show_spinner="Opening the sample index...")
+@st.cache_resource(show_spinner="Preparing the sample papers (first visit can take a minute)...")
 def get_sample_service() -> RagService:
-    return RagService(get_embedder(), get_llm(), collection=SAMPLE_COLLECTION)
+    service = RagService(get_embedder(), get_llm(), collection=SAMPLE_COLLECTION)
+    if not service.documents():  # fresh server without a baked-in index
+        try:
+            build_sample_index(service)
+        except Exception:
+            logger.exception("Could not build the sample index")
+    return service
 
 
 def get_upload_service() -> RagService:
@@ -76,6 +84,7 @@ else:
     service = get_upload_service()
     history_key = "history_upload"
     uploaded = st.sidebar.file_uploader("PDF files (max 20 MB each)", type="pdf", accept_multiple_files=True)
+    st.sidebar.caption("Uploads are processed on the server and sent to an LLM provider. Don't upload private documents.")
     done = st.session_state.setdefault("indexed_files", set())
     for f in uploaded or []:
         key = (f.name, f.size)
@@ -92,7 +101,7 @@ else:
 docs = service.documents()
 if not docs:
     if mode == "Sample ML papers":
-        st.error("The sample index is empty. Run: python -m rag.cli index data\\sample_pdfs\\<file>.pdf")
+       st.error("The sample papers are not available right now. Try 'Upload my own PDF'.")
     else:
         st.info("Upload a PDF in the sidebar to get started.")
     st.stop()
@@ -117,6 +126,9 @@ for item in history:
             render_answer(item["answer"])
 
 prompt = st.chat_input("Ask a question about the documents") or st.session_state.pop("queued", None)
+if prompt and st.session_state.get("asked", 0) >= MAX_QUESTIONS:
+    st.warning(f"This demo allows {MAX_QUESTIONS} questions per session to protect the free LLM quota. Reload to start a new session.")
+    prompt = None
 if prompt:
     with st.chat_message("user"):
         st.markdown(prompt)
@@ -134,3 +146,4 @@ if prompt:
         render_answer(answer)
     history.append({"role": "user", "content": prompt})
     history.append({"role": "assistant", "answer": answer})
+    st.session_state["asked"] = st.session_state.get("asked", 0) + 1

@@ -19,7 +19,7 @@ class RagService:
     def __init__(
         self,
         embedder: Embedder,
-        llm: LLM,
+        llm: LLM | None = None,
         db_path: str | Path = "chroma_db",
         collection: str = "default",
         chunk_config: ChunkConfig = DEFAULT_CHUNKS,
@@ -56,10 +56,14 @@ class RagService:
 
     def documents(self) -> list[str]:
         return self.store.doc_names()
+   
+
 
     def ask(self, question: str) -> Answer:
-        question = question.strip()
-        if not question:
+         if self.llm is None:
+             raise RuntimeError("This service has no LLM configured.")
+         question = question.strip()
+         if not question:
             raise ValueError("Please type a question.")
-        results = self.retriever.search(question, k=self.top_k, mode=self.mode)
-        return answer_question(question, results, self.llm)
+         results = self.retriever.search(question, k=self.top_k, mode=self.mode)
+         return answer_question(question, results, self.llm)

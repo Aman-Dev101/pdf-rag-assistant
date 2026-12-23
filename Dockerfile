@@ -24,10 +24,11 @@ ENV HF_HUB_OFFLINE=1
 COPY --chown=user pyproject.toml .
 COPY --chown=user src ./src
 RUN pip install --user --no-deps .
+RUN python -m rag.samples || echo "Sample index not built at build time; the app builds it on first start."
 COPY --chown=user app.py .
 COPY --chown=user .streamlit ./.streamlit
 
 EXPOSE 7860
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:7860/_stcore/health')"
-CMD ["streamlit", "run", "app.py", "--server.port=7860", "--server.address=0.0.0.0"]
+CMD ["streamlit", "run", "app.py", "--server.port=7860", "--server.address=0.0.0.0", "--server.enableXsrfProtection=false", "--server.enableCORS=false"]
