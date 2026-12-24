@@ -14,8 +14,7 @@ pinned: false
 
 Chat with PDFs and get answers that **cite the exact pages** they came from. Retrieval quality is **measured** on a hand-labelled question set, and the chunking settings were chosen by experiment.
 
-**Live demo:** https://huggingface.co/spaces/YOUR_HF_USERNAME/pdf-rag-assistant
-*(The free Space sleeps when idle, so the first load can take a minute.)*
+
 
 ![Screenshot](docs/screenshot.png)
 
