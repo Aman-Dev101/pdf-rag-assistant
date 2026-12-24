@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 st.set_page_config(page_title="PDF RAG Assistant", page_icon=":books:", layout="wide")
 
 SAMPLE_COLLECTION = "default"
-MAX_QUESTIONS = 15
+MAX_QUESTIONS = 1000
 EXAMPLES = [  # edit these to match your sample papers
     "How many parallel attention heads does the Transformer use?",
     "What is retrieval-augmented generation?",
